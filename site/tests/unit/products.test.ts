@@ -20,13 +20,13 @@ describe('catalog', () => {
 
   it('keeps the client prices for Doani sidr', () => {
     expect(bySlug('sidr-doani')!.variants).toEqual([
-      { label: 'ربع كيلو', grams: 250, price: 850 },
-      { label: 'نص كيلو', grams: 500, price: 1500 },
+      { label: 'ربع كيلو', grams: 250, price: 980 },
+      { label: 'نص كيلو', grams: 500, price: 1725 },
     ]);
   });
 
   it('reports the lowest price as the from-price', () => {
-    expect(fromPrice(bySlug('clover-export')!)).toBe(65);
+    expect(fromPrice(bySlug('clover-export')!)).toBe(75);
   });
 
   it('groups four manuka grades and eight hive products', () => {

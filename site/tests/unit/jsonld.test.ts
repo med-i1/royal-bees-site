@@ -6,7 +6,7 @@ describe('json-ld', () => {
   it('describes the product price range in EGP', () => {
     const ld = productLd(bySlug('sidr-doani')!, 'https://royalbeeseg.com/product/sidr-doani/') as Record<string, any>;
     expect(ld['@type']).toBe('Product');
-    expect(ld.offers).toEqual({ '@type': 'AggregateOffer', priceCurrency: 'EGP', lowPrice: 850, highPrice: 1500, offerCount: 2 });
+    expect(ld.offers).toEqual({ '@type': 'AggregateOffer', priceCurrency: 'EGP', lowPrice: 980, highPrice: 1725, offerCount: 2 });
   });
   it('describes the business in Abu El Nomros, founded 1990', () => {
     const ld = organizationLd() as Record<string, any>;

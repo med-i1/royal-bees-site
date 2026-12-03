@@ -7,11 +7,11 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('size and quantity drive the price and total', async ({ page }) => {
-  await expect(page.locator('[data-unit-price]')).toHaveText('٨٥٠ جنيه');
+  await expect(page.locator('[data-unit-price]')).toHaveText('٩٨٠ جنيه');
   await page.getByRole('radio', { name: 'نص كيلو' }).click();
-  await expect(page.locator('[data-unit-price]')).toHaveText('١٥٠٠ جنيه');
+  await expect(page.locator('[data-unit-price]')).toHaveText('١٧٢٥ جنيه');
   await page.getByRole('button', { name: 'زوّد الكمية' }).first().click();
-  await expect(page.locator('[data-line-total]')).toHaveText('٣٠٠٠ جنيه');
+  await expect(page.locator('[data-line-total]')).toHaveText('٣٤٥٠ جنيه');
 });
 
 test('add to order uses the chosen size and quantity', async ({ page }) => {
@@ -27,7 +27,7 @@ test('quick WhatsApp link carries only this line', async ({ page }) => {
   await page.getByRole('button', { name: 'زوّد الكمية' }).first().click();
   const href = await page.getByRole('link', { name: 'اطلب ده بس على واتساب' }).getAttribute('href');
   const text = decodeURIComponent(href!.split('text=')[1]);
-  expect(text).toContain('عسل السدر الجبلي دوعني (نص كيلو) × ٢ = ٣٠٠٠ جنيه');
+  expect(text).toContain('عسل السدر الجبلي دوعني (نص كيلو) × ٢ = ٣٤٥٠ جنيه');
   expect(text.match(/•/g)).toHaveLength(1);
 });
 
@@ -41,12 +41,12 @@ test('arrow keys move between sizes', async ({ page }) => {
   await page.getByRole('radio', { name: 'ربع كيلو' }).focus();
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('radio', { name: 'نص كيلو' })).toHaveAttribute('aria-checked', 'true');
-  await expect(page.locator('[data-unit-price]')).toHaveText('١٥٠٠ جنيه');
+  await expect(page.locator('[data-unit-price]')).toHaveText('١٧٢٥ جنيه');
 });
 
 test('phones get a sticky buy bar with the price', async ({ page }, info) => {
   test.skip(info.project.name === 'desktop');
   const bar = page.locator('[data-buy-bar]');
   await expect(bar).toBeVisible();
-  await expect(bar).toContainText('٨٥٠ جنيه');
+  await expect(bar).toContainText('٩٨٠ جنيه');
 });

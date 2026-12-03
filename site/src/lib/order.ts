@@ -25,6 +25,17 @@ export function removeLine(lines: OrderLine[], slug: string, variant: string): O
   return lines.filter((l) => !same(l, slug, variant));
 }
 
+type PricedProduct = { slug: string; name: string; variants: { label: string; price: number }[] };
+
+/** Saved orders keep the price from the day they were saved; bring them up to the current catalog. */
+export function reprice(lines: OrderLine[], catalog: PricedProduct[]): OrderLine[] {
+  return lines.flatMap((l) => {
+    const p = catalog.find((x) => x.slug === l.slug);
+    const v = p?.variants.find((x) => x.label === l.variant);
+    return p && v ? [{ ...l, name: p.name, unitPrice: v.price }] : [];
+  });
+}
+
 export function orderTotal(lines: OrderLine[]): number {
   return lines.reduce((sum, l) => sum + l.unitPrice * l.qty, 0);
 }

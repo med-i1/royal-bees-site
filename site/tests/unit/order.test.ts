@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   addLine, setQty, removeLine, orderTotal, orderCount, loadOrder, saveOrder,
-  buildMessage, whatsappUrl, MAX_LINES, STORAGE_KEY, type OrderLine,
+  buildMessage, whatsappUrl, reprice, MAX_LINES, STORAGE_KEY, type OrderLine,
 } from '../../src/lib/order';
 import { SITE } from '../../src/config';
 
@@ -96,5 +96,13 @@ describe('order storage when the browser blocks storage access', () => {
     } finally {
       if (desc) Object.defineProperty(globalThis, 'localStorage', desc); else delete (globalThis as { localStorage?: Storage }).localStorage;
     }
+  });
+});
+
+describe('saved orders after a price change', () => {
+  it('reprices saved lines from the catalog and drops sizes that no longer exist', () => {
+    const catalog = [{ slug: 'sidr-doani', name: 'عسل السدر الجبلي دوعني', variants: [{ label: 'ربع كيلو', price: 980 }] }];
+    const saved: OrderLine[] = [{ ...doani, qty: 2 }, { ...almond, qty: 1 }];
+    expect(reprice(saved, catalog)).toEqual([{ ...doani, unitPrice: 980, qty: 2 }]);
   });
 });

@@ -1,8 +1,9 @@
 import {
   addLine, setQty, removeLine, loadOrder, saveOrder, orderCount, orderTotal,
-  buildMessage, whatsappUrl, MAX_LINES, type OrderLine,
+  buildMessage, whatsappUrl, reprice, MAX_LINES, type OrderLine,
 } from '../lib/order';
 import { arDigits, priceLabel } from '../lib/format';
+import { PRODUCTS } from '../data/products';
 
 let lines: OrderLine[] = [];
 let ac: AbortController | null = null;
@@ -92,7 +93,7 @@ function init() {
   ac = new AbortController();
   const { signal } = ac;
   const stored = loadOrder();
-  if (stored.length) lines = stored; // storage unavailable → keep the in-memory order
+  if (stored.length) lines = reprice(stored, PRODUCTS); // storage unavailable → keep the in-memory order
   render();
 
   document.addEventListener('click', (e) => {

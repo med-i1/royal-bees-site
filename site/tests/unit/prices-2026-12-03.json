@@ -1,0 +1,13 @@
+{
+  "sidr-egyptian": [175,290,520], "sidr-wild": [200,350,575], "sidr-saudi": [405,690], "sidr-libyan": [405,690],
+  "sidr-murr-hanoun": [450,760], "sidr-thyme": [405,690], "sidr-hadrami": [865,1500], "sidr-doani": [980,1725], "sidr-osaimi": [1400,2400],
+  "mountain-egyptian-clips": [310,430,750], "mountain-wild-clips": [335,500,805], "mountain-saudi-clips": [545,910], "mountain-murr-hanoun-clips": [595,980],
+  "manuka-umf-5": [1750], "manuka-umf-10": [2850], "manuka-umf-15": [4500], "manuka-umf-18": [5750],
+  "clover-export": [75,120,215,1050], "citrus-export": [80,140,240,1150], "black-seed-export": [85,140,240,1150], "desert-export": [145,255,1200],
+  "marjoram-export": [140,240], "medicinal-plants-export": [145,255], "baladi-export": [130,240], "comb-export": [140,255],
+  "clover-zero": [105,175,320], "citrus-zero": [110,195,340], "desert-zero": [120,205,365], "marjoram-zero": [195,340],
+  "black-seed-zero": [195,340], "medicinal-plants-zero": [200,350], "baladi-zero": [200,350], "comb-zero": [235],
+  "royal-jelly-imported": [90], "royal-jelly-baladi": [140], "bee-pollen": [80], "propolis": [85], "ginseng-white": [85], "ginseng-red": [140], "palm-pollen": [150], "beeswax-box": [130],
+  "weight-gain-mix": [125,230], "kids-royal-jelly-honey": [140], "honey-nuts": [120], "power-honey": [45],
+  "nuts-hazelnut": [280,460], "nuts-almond": [215,350], "nuts-cashew": [245,415], "nuts-pistachio": [265,450], "nuts-walnut": [225,370], "nuts-mixed": [240,395]
+}
